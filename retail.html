@@ -93,7 +93,9 @@ handle.onlostpointercapture=()=>drag=false;
 handle.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Enter',' '].includes(e.key)){e.preventDefault();nudge+=(e.key==='ArrowLeft'?-1:1)*Math.PI/2}};
 const phrase='大埔振興  ·  GRAB & GRILL  ·  ';
 rtext.textContent=phrase.repeat(8);
-let phase=0,phraseWidth=600;
+let phase=0,phraseWidth=600,ribbonVisible=false;
+new IntersectionObserver(([entry])=>{ribbonVisible=entry.isIntersecting}).observe(document.querySelector('.ribbon'));
+const turnSpeed=2*Math.PI/8;
 document.fonts.ready.then(()=>{phraseWidth=rtext.getComputedTextLength()/8||600;measure()});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}}),{threshold:.45});
 document.querySelectorAll('.copy').forEach(el=>observer.observe(el));
@@ -108,8 +110,8 @@ function animate(time){
   if(i===3)target[1]-=(y-tops[3])/innerHeight;
   if(!pose||reduced.matches)pose=target;else pose=pose.map((v,j)=>v+(target[j]-v)*(1-Math.exp(-dt*7.5)));
   const delta=nudge*(reduced.matches?1:1-Math.exp(-dt*6));angle+=delta;nudge-=delta;
-  if(!drag){velocity+=((reduced.matches?0:Math.PI/2)-velocity)*(1-Math.exp(-dt*2.2));if(!reduced.matches)angle+=velocity*dt}
-  if(!reduced.matches){phase=(phase+70*dt)%phraseWidth;rtext.setAttribute('startOffset',-phase)}
+  if(!drag){velocity+=((reduced.matches?0:turnSpeed)-velocity)*(1-Math.exp(-dt*2.2));if(!reduced.matches)angle+=velocity*dt}
+  if(ribbonVisible&&!reduced.matches&&!photoDialog.open){phase=(phase+70*dt)%phraseWidth;rtext.setAttribute('startOffset',-phase)}
   if(renderProduct&&!photoDialog.open){
     if(!started)started=time;
     const rise=reduced.matches||scrollY>10?0:(1-clamp((time-started)/750))**3*.95;
@@ -150,13 +152,22 @@ for(const [x,y,z,color,power] of [[2,5,4,0xfff0dc,1.25],[-3,3,-2,0xffeccf,.82]])
  const light=new T.DirectionalLight(color,power);light.position.set(x,y,z);scene.add(light)
 }
 const camera=new T.PerspectiveCamera(28,1,.1,100);camera.position.z=10;
+const surface=renderer.domElement;
+let viewportW,viewportH,drawW,drawH,prevLeft,prevTop,lastView='';
 function resize(){
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
- renderer.setPixelRatio(Math.min(Math.max(1.5,devicePixelRatio),2.5));renderer.setSize(innerWidth,innerHeight,false);
+ viewportW=innerWidth;viewportH=innerHeight;
+ // Bound the canvas to the largest tray pose, including its rotated diagonal
+ // and perspective margin. Keep the original full-viewport projection.
+ const maxWidth=compact.matches?Math.min(.52*viewportH,.72*viewportW):Math.min(.60*viewportH,.55*viewportW);
+ const side=Math.ceil(maxWidth*1.78);
+ drawW=Math.min(side,viewportW);drawH=Math.min(side,viewportH);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(drawW,drawH,false);
+ surface.style.width=drawW+'px';surface.style.height=drawH+'px';
+ prevLeft=prevTop=null;lastView='';
 }
 resize();addEventListener('resize',resize);
 const viewHeight=20*Math.tan(14*Math.PI/180);
-let lastView='';
 renderProduct=([x,y,h,roll,pitch],rotation,rise)=>{
  if(reduced.matches){
    const key=[x,y,h,rotation,roll,pitch,innerWidth,innerHeight].join(',');
@@ -164,6 +175,13 @@ renderProduct=([x,y,h,roll,pitch],rotation,rise)=>{
    lastView=key;
  }
 
+ const left=Math.round(Math.max(0,Math.min(viewportW-drawW,x*viewportW-drawW/2)));
+ const top=Math.round(Math.max(0,Math.min(viewportH-drawH,(y+rise)*viewportH-drawH/2)));
+ if(left!==prevLeft||top!==prevTop){
+   camera.setViewOffset(viewportW,viewportH,left,top,drawW,drawH);
+   surface.style.transform=`translate3d(${left}px,${top}px,0)`;
+   prevLeft=left;prevTop=top;
+ }
  place.position.set((x-.5)*viewHeight*camera.aspect,(.5-y-rise)*viewHeight,0);
  const width=Math.min(h*viewHeight,viewHeight*camera.aspect*(compact.matches?.72:.55));
  place.scale.setScalar(width/6.15);
