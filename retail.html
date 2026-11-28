@@ -5,7 +5,7 @@
 <meta name="description" content="轉動大埔振興的預穿丸串，探索一串四味與「一拎就走」燒烤全配箱。">
 <meta name="theme-color" content="#f6f2e7">
 <link rel="preload" as="font" href="assets/fonts/SourGummy.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="fetch" crossorigin href="assets/chun-hing-bbq.glb">
+<link rel="preload" as="fetch" crossorigin href="assets/bbq-photo-tray.glb">
 <link rel="modulepreload" href="assets/three/three.module.js">
 <style>
 @font-face{font-family:Gummy;src:url('assets/fonts/SourGummy.woff2');font-weight:900;font-display:block}
@@ -135,20 +135,24 @@ function texture(width,height,paint) {
 }
 
 const renderer=new T.WebGLRenderer({canvas:document.getElementById('gl'),alpha:true,antialias:true,powerPreference:'high-performance'});
-renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
 const scene=new T.Scene(),place=new T.Group(),spin=new T.Group();
-const {scene:kit}=await new GLTFLoader().loadAsync('assets/chun-hing-bbq.glb');
-kit.position.y=-.38;spin.add(kit);place.add(spin);scene.add(place);
+const {scene:kit}=await new GLTFLoader().loadAsync('assets/bbq-photo-tray.glb');
+kit.traverse(part=>{
+ const map=part.material?.map;
+ if(map)map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+});
+kit.position.y=-.06;spin.add(kit);place.add(spin);scene.add(place);
 const env=texture(512,256,c=>{c.fillStyle='#56585d';c.fillRect(0,0,512,256);c.fillStyle='#fff4dd';c.fillRect(46,28,148,66);c.fillStyle='#e6edff';c.fillRect(330,45,40,90)});
 env.mapping=T.EquirectangularReflectionMapping;scene.environment=env;
-scene.add(new T.HemisphereLight(0xfff4df,0xb5bdd3,1.5));
-for(const [x,y,z,color,power] of [[2,5,4,0xfff0dc,2.6],[-3,3,-2,0x9ec0ff,1.7]]){
+scene.add(new T.HemisphereLight(0xfff4df,0xb5bdd3,.92));
+for(const [x,y,z,color,power] of [[2,5,4,0xfff0dc,1.25],[-3,3,-2,0xffeccf,.82]]){
  const light=new T.DirectionalLight(color,power);light.position.set(x,y,z);scene.add(light)
 }
 const camera=new T.PerspectiveCamera(28,1,.1,100);camera.position.z=10;
 function resize(){
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight,false);
+ renderer.setPixelRatio(Math.min(Math.max(1.5,devicePixelRatio),2.5));renderer.setSize(innerWidth,innerHeight,false);
 }
 resize();addEventListener('resize',resize);
 const viewHeight=20*Math.tan(14*Math.PI/180);
@@ -162,7 +166,7 @@ renderProduct=([x,y,h,roll,pitch],rotation,rise)=>{
 
  place.position.set((x-.5)*viewHeight*camera.aspect,(.5-y-rise)*viewHeight,0);
  const width=Math.min(h*viewHeight,viewHeight*camera.aspect*(compact.matches?.72:.55));
- place.scale.setScalar(width/6.4);
+ place.scale.setScalar(width/6.15);
  place.rotation.set((38+pitch)*Math.PI/180,0,roll*Math.PI/180);
  spin.rotation.y=rotation;
  renderer.render(scene,camera);
