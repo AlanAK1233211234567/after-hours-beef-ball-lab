@@ -34,6 +34,11 @@ h1{font:italic 900 clamp(78px,min(8.9vw,14.5vh),156px)/.80 Arial,system-ui,sans-
 #gl{position:fixed;top:0;left:0;z-index:6;pointer-events:none}.fallback{position:fixed;z-index:6;pointer-events:none;left:69%;top:51%;width:min(43vw,650px);translate:-50% -50%}
 .copy{left:5.5%;width:39%;top:53%;transform:translateY(-50%)}#s3 .copy{left:55%;top:48%}.copy h2{margin-top:14px;font-size:clamp(36px,4.4vw,76px);line-height:1.1;letter-spacing:-.06em;text-wrap:balance}.copy p{margin:19px 0 26px;font-size:clamp(16px,1.29vw,21px)}.ribbon,.wave{width:100%;position:absolute;pointer-events:none;z-index:4;overflow:visible}.ribbon{top:-1%;height:21%}.wave{bottom:-10%;height:25%}.ribbon text{font-weight:700;font-size:64px;fill:#394f3d}.credit{bottom:4%;left:5.5%}
 dialog{max-width:calc(100vw - 28px);width:760px;max-height:86svh;border:1px solid var(--line);border-radius:16px;background:#fbf8f0;color:var(--ink);padding:0 24px 24px;overscroll-behavior:contain}dialog::backdrop{background:#19261bc4}dialog header{position:sticky;top:0;background:#fbf8f0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;z-index:1}dialog header h2{font-size:clamp(20px,3vw,29px);line-height:1.2}.close{font-size:13px;white-space:nowrap;padding:7px 15px}dialog img{width:100%;display:block;border-radius:8px}figcaption{font-size:12px;color:#645643;padding:5px 0}dt{font-weight:700;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}dd{margin-top:5px}
+.kit-map{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:clamp(12px,3vw,30px);padding:clamp(12px,3vw,26px);background:#eee8db;border-radius:10px}
+.kit-map ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.kit-map li{padding:8px 12px;background:#fcf9f1;border-left:3px solid #6d7f65;font-size:14px;font-weight:700}
+.flavours{margin:10px 0 0;padding-left:1.3em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 2em}
+@media(max-width:540px){.flavours{grid-template-columns:1fr}.kit-map li{padding:5px 8px;font-size:12px}}
 @media(max-width:819px),(max-aspect-ratio:4/5){
  section{min-height:690px}.bar{top:58px;padding-bottom:12px}.links{gap:12px;font-size:12px}.lang{padding:3px 8px}
  .hero-copy{top:clamp(115px,15svh,170px);left:5.5%;width:89%;transform:none}.hero-copy h1{font-size:clamp(55px,13.1vw,96px);line-height:.94;margin:9px 0 12px}.hero-copy h1 br{display:none}.hero-copy h1 span{margin-left:.14em}.hero-copy h2{font-size:clamp(19px,4.6vw,32px)}.hero-copy p{font-size:14px;max-width:39ch;margin:6px 0}.hero-copy .pill{margin-top:6px;font-size:13px;padding:6px 13px}.controls{left:50%;bottom:10%}.turn-shadow{left:28%;width:45%;top:72%}.fallback{width:72vw}
@@ -52,21 +57,36 @@ dialog{max-width:calc(100vw - 28px);width:760px;max-height:86svh;border:1px soli
 </section>
 <section id="s2"><svg aria-hidden="true" class="ribbon" viewBox="0 0 1440 260" preserveAspectRatio="none"><defs><path id="rpath" d="M-600 66 Q-290 30 0 92 T650 155 T1300 94 T2000 110"/></defs><use href="#rpath" fill="none" stroke="#d9ccb2" stroke-width="138"/><text dy="25"><textPath href="#rpath" id="rtext"></textPath></text></svg>
 
-<div class="copy"><small class="series" data-en="Inside the kit">盒內配置</small><h2  data-en="Lift the lid. Unpack in layers.">掀起箱蓋，逐層開箱。</h2><p  data-en="The cooler holds six sealed packs of four skewers. The middle layer carries six place settings, four seasonings and a clean-up kit. The charcoal grill and two serving trays sit separately below.">上層保冷袋裝着 6 袋預製串，每袋 4 串。中層收納六人餐具、四款調味和清潔包。底層獨立放置便攜炭爐及兩個盛盤。</p><button class="pill" type="button" data-open="layers" data-en="View the three layers ↗">查看三層拆解圖 ↗</button></div>
+<div class="copy"><small class="series" data-en="Inside the kit">盒內配置</small><h2  data-en="Lift the lid. Unpack in layers.">掀起箱蓋，逐層開箱。</h2><p  data-en="Six flavours come in separate packs in the cooler. Tableware, seasonings and the clean-up kit sit in the middle, with the grill and serving trays below. Each layer keeps food and equipment apart.">六款串料各自封好，放在上層保冷袋。餐具、調味和清潔包放中層，炭爐和盛盤放底層。三層分區，讓食材與用具分開收納。</p><button class="pill" type="button" data-open="layers" data-en="See all layers and flavours ↗">查看三層配置及口味 ↗</button></div>
 </section>
 <section id="s3">
-<div class="copy"><small class="series" data-en="At the barbecue">戶外聚會</small><h2  data-en="Twenty-four skewers to share.">二十四串，一起分享。</h2><p  data-en="Built around Chun Hing beef and cuttlefish balls, the skewers target about 1.2 kg of food to share as snacks. At a designated outdoor barbecue site, take the grill out of the box and prepare each batch according to its food label.">由振興牛肉丸和墨魚丸開始，串料設計淨重約 1.2 公斤，適合四至六人當作分享小食。到達獲准燒烤的露天場地後，把炭爐整套取出，再按食品標籤分批準備。</p><button class="pill" type="button" data-open="gather" data-en="Plan the barbecue ↗">查看聚會流程 ↗</button></div><svg class="wave" aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M-80 150 C140 60 330 40 560 110 S980 250 1180 170 S1420 40 1540 80" stroke="#d9ccb2" stroke-width="130" fill="none"/></svg>
+<div class="copy"><small class="series" data-en="At the barbecue">戶外聚會</small><h2  data-en="Six flavours. Twenty-four skewers.">六款口味，二十四串。</h2><p  data-en="From beef balls with rich beef-bone broth to chicken sausages with a molten cheese centre, each flavour comes in a pack of four skewers. The target food weight is about 1.2 kg for four to six people to share. The skewers are pre-threaded, and the grill and tableware are already packed.">由牛骨濃汁牛肉丸到流心芝士雞肉腸，每款一袋四串，設計淨重合共約 1.2 公斤，適合四至六人分享。食材已預先穿好，省下逐粒穿串的工夫，亦不用另外張羅爐具和餐具。</p><button class="pill" type="button" data-open="gather" data-en="Plan the barbecue ↗">查看聚會流程 ↗</button></div><svg class="wave" aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M-80 150 C140 60 330 40 560 110 S980 250 1180 170 S1420 40 1540 80" stroke="#d9ccb2" stroke-width="130" fill="none"/></svg>
 </section>
 <section id="s4">
 <div class="copy"><small class="series" data-en="Ordering &amp; delivery concept">購買與交付構想</small><h2  data-en="Packed together at pickup.">出發前，才合箱。</h2><p  data-en="The dry kit is assembled ahead of time. Sealed food packs stay chilled or frozen as labelled. After a batch and temperature check, the food and cold packs go in the cooler and the full kit is sealed for handover.">乾貨箱預先備妥，獨立密封的食品按標籤冷藏或冷凍。接單後核對批次和溫度，才把食材連保冷劑裝入保冷袋，與乾貨箱一起封簽交付。</p><button class="pill" type="button" data-open="delivery" data-en="Explore ordering &amp; fulfilment ↗">查看交付及選購構想 ↗</button></div><a class="credit" href="#hero" data-en="Back to the box ↑">返回展示 ↑</a>
 </section></main>
 <dialog id="layers" aria-labelledby="layers-title" data-lenis-prevent>
 <header><h2 id="layers-title" data-en="Inside the three-layer kit">三層開箱</h2><button type="button" class="close" data-en="Close">關閉</button></header>
-<figure><img src="assets/party-box-layers.webp" loading="lazy" alt="PARTY BOX 及分層展示的保冷袋、餐具、炭爐和盛盤"><figcaption  data-en="Three-layer packaging concept">三層開箱設計示意</figcaption></figure>
+<div class="kit-map">
+  <img src="assets/party-box-still.webp" loading="lazy" alt="">
+  <ol>
+    <li data-en="Top · Cooler and skewers">上層 · 保冷袋與串料</li>
+    <li data-en="Middle · Tableware and seasonings">中層 · 餐具與調味</li>
+    <li data-en="Bottom · Grill and trays">底層 · 炭爐與盛盤</li>
+  </ol>
+</div>
 <dl>
-<dt  data-en="Top · Chilled ingredients">上層｜保冷食材</dt><dd  data-en="A removable cooler and two cold packs. The proposed mix has two packs each of beef balls, cuttlefish balls and partner chicken skewers, 24 skewers in total. The chicken supplier and cooking status are pending confirmation.">獨立可提式保冷袋及兩片保冷劑。混合款構想為牛肉丸、墨魚丸、合作雞肉串各兩袋，共 24 串。雞肉供應商及熟製狀態仍待確認。</dd>
-<dt  data-en="Middle · Serving and clean-up">中層｜上桌與清潔</dt><dd  data-en="Six sets of cups, bowls, chopsticks and forks. Honey BBQ, black pepper, spicy BBQ and cumin seasonings. Two tongs, a basting brush, a probe thermometer, wet wipes, gloves, tissues and rubbish bags.">六套杯、碗、筷叉，配蜜糖 BBQ、黑椒、香辣 BBQ 及孜然粉。另備兩把夾、燒烤掃、探針溫度計、濕巾、手套、紙巾和垃圾袋。</dd>
-<dt  data-en="Bottom · Removable grill">底層｜取出爐具</dt><dd  data-en="One portable charcoal grill, stored separately from food, and two serving trays. The grill model is subject to sample review.">便攜炭爐與食品分隔，另附兩個獨立盛盤。爐具型號待取樣確認。</dd>
+<dt  data-en="Top · Chilled ingredients">上層｜保冷食材</dt><dd><p  data-en="The removable cooler holds two cold packs and six individually sealed packs of skewers. Each flavour below has its own pack of four, for 24 skewers altogether.">可提式保冷袋內有兩片保冷劑和六袋獨立包裝的預製串。以下每款一袋，每袋四串，共 24 串。</p>
+<ul class="flavours">
+<li data-en="Beef balls with rich beef-bone broth">牛骨濃汁牛肉丸</li>
+<li data-en="Gold Medal beef balls">金牌牛肉丸</li>
+<li data-en="Gold Medal cuttlefish balls">金牌墨魚丸</li>
+<li data-en="Pork balls with rich pork-bone broth">豬骨濃汁貢丸</li>
+<li data-en="Springy black pepper pork balls">QQ黑椒貢丸</li>
+<li data-en="Chicken sausages with a molten cheese centre">流心芝士雞肉腸</li>
+</ul></dd>
+<dt  data-en="Middle · Serving and clean-up">中層｜上桌與清潔</dt><dd  data-en="Six sets of cups, bowls, chopsticks and forks. Honey BBQ, black pepper, spicy BBQ and cumin seasonings. Two pairs of tongs and a grill brush are included. The clean-up kit contains wet wipes, gloves, tissues and rubbish bags.">六套杯、碗、筷叉，配蜜糖 BBQ、黑椒、香辣 BBQ 及孜然粉。另備兩把夾和一把燒烤刷。清潔包內有濕巾、手套、紙巾及垃圾袋。</dd>
+<dt  data-en="Bottom · Removable grill">底層｜取出爐具</dt><dd  data-en="One portable charcoal grill and two separate serving trays. The grill is stored apart from food. Remove the entire grill from the box before use. The proposed model is awaiting sample review.">一套便攜炭爐及兩個獨立盛盤。爐具與食材分隔，使用前須將整個炭爐取出。候選爐具仍待取樣確認。</dd>
 </dl>
 </dialog>
 <dialog id="gather" aria-labelledby="gather-title" data-lenis-prevent>
@@ -80,9 +100,9 @@ dialog{max-width:calc(100vw - 28px);width:760px;max-height:86svh;border:1px soli
 <dialog id="delivery" aria-labelledby="delivery-title" data-lenis-prevent>
 <header><h2 id="delivery-title" data-en="Ordering and fulfilment concept">選購與交付構想</h2><button type="button" class="close" data-en="Close">關閉</button></header>
 <dl>
-<dt  data-en="How to order">顧客如何選購</dt><dd  data-en="The proposed route is to order on the website and choose cold-chain delivery or store pickup. In store, customers could view a display kit while staff add the sealed food modules. App, AI assistant and cold-chain delivery are proposed channels.">構想以官網下單，再選冷鏈配送或門店自取。到店選購時，可先看展示箱，再由店員配齊密封食品。App、AI 助手及冷鏈配送均屬建議渠道。</dd>
+<dt  data-en="How to order">顧客如何選購</dt><dd  data-en="The proposed website service would let customers schedule cold-chain delivery or reserve a kit for store pickup. In store, customers could view a display kit while staff add the sealed food modules. App, AI assistant and cold-chain delivery are proposed channels.">構想是透過官網預約送貨，選擇冷鏈配送或門店自取。到店選購時，可先看展示箱，再由店員配齊密封食品。App、AI 助手及冷鏈配送均屬建議渠道。</dd>
 <dt  data-en="Keeping food cold">食品如何保冷</dt><dd  data-en="Food is prepared, skewered and sealed at a compliant facility. Stores assemble kits to order. The chilled target is 0–4°C and frozen goods are generally held at −18°C or below, subject to each product label and validation.">由合規食品廠加工、串簽及密封，門店按訂單合箱。冷藏目標為 0–4°C，凍貨通常為 −18°C 或以下，須依個別食品標籤及驗證結果執行。</dd>
-<dt  data-en="Launch and future flavours">首發與後續口味</dt><dd  data-en="Beef and cuttlefish balls are the proposed starting point. A three-flavour mix depends on the chicken partnership. Future options could include refill packs, beef skewers, sausages, peppers and seasonal flavours.">優先以振興牛肉丸、墨魚丸驗證需求；合作雞肉串落實後可組成三款混合裝。日後可另購獨立食品模組，或加入牛肉串、香腸、彩椒及季節口味。</dd>
+<dt  data-en="Future add-ons">日後加配構想</dt><dd  data-en="The kit pairs six skewer flavours. Future options could include separate refill packs, beef or pepper skewers, and seasonal flavours.">套裝以六款預製串作配搭。日後可考慮獨立補購串料，或加配牛肉串、彩椒串及季節限定口味。</dd>
 </dl>
 </dialog>
 <script src="assets/lenis.min.js"></script>
@@ -93,7 +113,6 @@ if(en){
   document.querySelector(".project-switch").setAttribute("aria-label","Switch project");
   document.querySelector(".project-toggle").setAttribute("aria-label","Portable BBQ Kit");
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
-  document.querySelector('#layers figure img').alt='Party Box with its cooler, serving utensils, portable grill and trays arranged in three layers';
   document.title='PARTY BOX · Tai Po Chun Hing';
   lang.textContent='繁中';lang.href='?lang=zh';
 }
