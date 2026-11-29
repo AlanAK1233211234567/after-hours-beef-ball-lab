@@ -1,46 +1,90 @@
 <!doctype html>
 <html lang="zh-HK"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>戶外燒烤「一拎即烤」 · 大埔振興</title>
-<meta name="description" content="轉動大埔振興的預穿丸串，探索一串四味與「一拎就走」燒烤全配箱。">
+<title>PARTY BOX · 大埔振興燒烤便攜套裝</title>
+<meta name="description" content="大埔振興為四至六人設計的一站式戶外燒烤套裝。旋轉銀色手提箱，探索三層配置及聚會流程。">
+<link rel="icon" href="assets/mark.svg">
 <meta name="theme-color" content="#f6f2e7">
-<link rel="preload" as="font" href="assets/fonts/SourGummy.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="fetch" crossorigin href="assets/bbq-photo-tray.glb">
+<link rel="preload" as="font" href="assets/fonts/DMSans.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="fetch" crossorigin href="assets/party-box.glb">
 <link rel="modulepreload" href="assets/three/three.module.js">
 <link rel="stylesheet" href="project-switch.css">
 <style>
-@font-face{font-family:Gummy;src:url('assets/fonts/SourGummy.woff2');font-weight:900;font-display:block}
-@font-face{font-family:Script;src:url('assets/fonts/KaushanScript.woff2');font-display:block}
 @font-face{font-family:DM;src:url('assets/fonts/DMSans.woff2');font-weight:400 700;font-display:swap}
-*{box-sizing:border-box}html{background:#e8dfcd}body{margin:0;color:#223d2e;background:#f6f2e7;font:16px/1.5 DM,system-ui,sans-serif;--ink:#254635;--cream:#fff9ee;--u:min(.069444vw,.111111svh)}button,a{font:inherit;color:inherit}a{text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #a44926;outline-offset:3px}
-section{position:relative;height:100svh;min-height:620px;background:radial-gradient(ellipse 48% 60% at var(--light,50% 46%),#fffaf0ef,#faf3e28c 30%,transparent 70%),linear-gradient(90deg,#e8dfcd,#f6f2e7 24% 76%,#e8dfcd)}#hero{overflow:hidden}#s2{--light:70% 58%}#s3{--light:28% 48%}#s4{--light:70% 55%}
-nav,.layer,.copy{position:absolute;z-index:7}.bar{z-index:8;top:calc(45px + 3.4%);left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;gap:10px}.logo{font:clamp(24px,3vw,48px)/1.2 Script,cursive;position:relative;white-space:nowrap}.logo svg{position:absolute;width:94%;height:12px;left:3%;bottom:-9px}.links,.chips,.rotors,.step,.tools{display:flex;align-items:center;gap:8px}.pill,.round{border:0;background:var(--ink);border-radius:100px;color:white;padding:11px 22px;display:inline-flex;justify-content:center;align-items:center;font-weight:700}.white,.chip[aria-pressed=true]{background:var(--cream);color:var(--ink)}.round{width:44px;height:44px;padding:0;font-size:22px}.pill:hover,.round:hover{scale:1.04}.switch{font-size:.83rem}.track{display:inline-block;background:#6a825e;border-radius:14px;width:29px;height:16px;margin-right:7px}.track:after{content:'';display:block;width:12px;height:12px;margin:2px 2px 2px auto;background:white;border-radius:50%}
-h1,h2,.amount,.ribbon text{font-family:Gummy,system-ui,sans-serif;font-weight:900}h1,h2,p{margin:0}h1{left:3%;top:17%;writing-mode:vertical-rl;font-size:clamp(46px,7vw,108px);letter-spacing:-.06em;line-height:1.04}html[lang=en] h1{writing-mode:horizontal-tb;transform-origin:left bottom;transform:rotate(-90deg);top:auto;bottom:23%;left:9%;font-size:clamp(48px,6.6vw,94px)}
-.orbit{position:absolute;z-index:5;left:20%;width:62%;top:65%;height:9%;border:1.5px solid #786e536b;border-radius:50%;transform:rotate(-3deg)}#handle{position:absolute;z-index:9;top:72%;left:50%;transform:translate(-50%,-50%);touch-action:none;cursor:grab;width:44px;height:44px}
-#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}.fallback{position:fixed;width:min(47vw,670px);left:50%;top:44%;translate:-50% -50%;border-radius:22px;z-index:6;pointer-events:none}.bite{position:absolute;z-index:5;width:clamp(45px,7vw,110px);filter:drop-shadow(0 12px 12px #59432d44)}.b0{left:25%;top:17%;rotate:-17deg}.b1{right:18%;top:20%}.b2{right:12%;top:48%;rotate:22deg}.b3{left:22%;top:57%;rotate:-19deg}
-.tools{left:4%;bottom:5%;align-items:flex-start;flex-direction:column;max-width:23%}.thumbs{display:flex;gap:8px}.thumbs button{padding:0;border:2px solid #ffffff69;border-radius:12px;overflow:hidden;background:#ecd4ab}.thumbs img{display:block;width:clamp(46px,5vw,76px);aspect-ratio:1;object-fit:cover}.tools small{font-weight:700}.total{left:50%;bottom:3.6%;transform:translateX(-50%);text-align:center}.amount{font-size:clamp(31px,4.8vw,76px);line-height:1.1;white-space:nowrap}.step{justify-content:center;margin-top:8px}.step output{display:grid;place-items:center;min-width:32px;font-weight:700}.step button:disabled{opacity:.55}
-.select{bottom:4%;right:4%;display:grid;justify-items:end;gap:9px}.chip{border:1px solid #ffffffad;background:#435d49}.rotors .round{width:40px;height:40px}.copy{width:38%;left:5%;top:53%;transform:translateY(-50%)}#s3 .copy{left:55%;top:47%}.copy h2{font-size:clamp(36px,5vw,82px);line-height:1.06;letter-spacing:-.05em;text-wrap:balance}.copy p{max-width:44ch;margin:22px 0;font-size:clamp(15px,1.36vw,21px)}.ribbon,.wave{width:100%;position:absolute;pointer-events:none;z-index:4;overflow:visible}.ribbon{top:-2%;height:24%}.wave{bottom:-13%;height:29%}.ribbon text{fill:#465e46;font-size:70px}.credit{position:absolute;bottom:3%;left:5%;font-size:12px}
-dialog{width:min(800px,94vw);max-height:90svh;border:0;background:var(--cream);color:var(--ink);padding:18px;border-radius:20px}dialog::backdrop{background:#182d20b3}dialog img{width:100%;max-height:65svh;object-fit:contain}dialog button{float:right}dialog h3{margin:6px 0 14px}
-@media(max-width:819px),(max-aspect-ratio:4/5){section{min-height:560px}.bar{top:calc(45px + 1%);flex-wrap:wrap}.logo{font-size:24px}.links,.bar .pill{font-size:12px;gap:4px}.pill{padding:8px 12px}.bar .links{order:3;width:100%;margin-top:8px}.tools{max-width:44%;bottom:4%}.tools small{font-size:12px}.select{bottom:4%;gap:8px}.select .pill{font-size:13px}.rotors .round{width:33px;height:33px}.total{left:56%;bottom:28%}.amount{font-size:42px}.step .round{width:34px;height:34px}.orbit{left:25%;width:69%;top:48%;height:6%}#handle{top:54%;left:60%;width:35px;height:35px}h1{top:21%;font-size:clamp(34px,10vw,62px)}html[lang=en] h1{left:10%;bottom:45%;font-size:39px}.bite{width:12vw;max-width:80px}.b0{left:29%;top:19%}.b1{right:7%;top:17%}.b2{right:5%;top:44%}.b3{left:21%;top:48%}.copy,#s3 .copy{width:90%;top:12%;left:5%;transform:none}.copy h2{font-size:clamp(35px,8vw,54px)}.copy p{margin:12px 0;font-size:15px}.ribbon{height:11%}.wave{height:12%;bottom:-6%}.fallback{width:65vw}.credit{bottom:1%}}
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(root){animation-duration:850ms}.bar,.tools,.select,h1,.orbit{animation:arrive .55s .3s both}.total{animation:arrive .55s .85s both}.bite{animation:pop .55s .7s both}.copy.seen>*{animation:arrive .8s both}.copy.seen p{animation-delay:.12s}.copy.seen a{animation-delay:.24s}@keyframes arrive{from{opacity:0;filter:blur(8px)}}@keyframes pop{from{opacity:0;scale:.6}}}
-html{scroll-padding-top:0}.retail .project-switch{position:fixed;inset:0 0 auto;z-index:10}
+*{box-sizing:border-box}
+:root{--ink:#24352c;--paper:#f6f2e8;--line:#cfc7b5;--accent:#b64d22;scroll-padding-top:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 DM,system-ui,sans-serif}
+button,a{color:inherit;font:inherit}a{text-decoration:none}button{cursor:pointer}
+body:not(.has-model) .controls{visibility:hidden}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+section{position:relative;height:100svh;min-height:665px;background:radial-gradient(ellipse at 60% 55%,#fffaf1,transparent 60%),linear-gradient(90deg,#eae3d3,var(--paper) 27% 75%,#eae3d3)}
+#hero{overflow:hidden}.retail .project-switch{position:fixed;inset:0 0 auto;z-index:10}
+.bar,.hero-copy,.controls,.copy,.credit{position:absolute;z-index:7}
+.bar{top:66px;left:5.5%;right:5.5%;border-bottom:1px solid var(--line);padding-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.logo,.links,.controls{display:flex;align-items:center}.logo,.lang{white-space:nowrap}.logo{font-weight:700;letter-spacing:-.065em;font-size:clamp(18px,2vw,28px);line-height:1}.logo sup{font-size:.45em;align-self:flex-start;margin-top:.15em}
+.four{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-right:.34em}.four i{width:.32em;height:.32em;border-radius:50%;background:currentColor}
+.links{gap:clamp(14px,2.5vw,40px);font-size:14px;font-weight:700}.navlink:hover,.credit:hover{text-decoration:underline}.lang{border:1px solid var(--line);padding:4px 12px;border-radius:20px}
+.hero-copy{left:5.5%;width:33%;top:52%;transform:translateY(-45%)}.series,.credit,.controls{font-weight:700;font-size:12px;letter-spacing:.09em}.series{color:#645643}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1{font:italic 900 clamp(78px,min(8.9vw,14.5vh),156px)/.80 Arial,system-ui,sans-serif;letter-spacing:-.085em;margin:22px 0 26px -.07em;color:#20231f}h1 em{color:var(--accent);font-style:normal}
+.hero-copy h2{font-size:clamp(21px,2.4vw,38px);letter-spacing:-.045em;line-height:1.2}.hero-copy p,.copy p{color:#465247;margin:12px 0 22px;max-width:36em;text-wrap:pretty}
+.pill,.round,#handle,.close{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:30px;font-weight:700;padding:10px 19px;background:var(--ink);color:var(--paper)}
+.pill:hover,.close:hover{background:#395342}.controls{left:69%;transform:translateX(-50%);bottom:8%;gap:8px;white-space:nowrap}.round,#handle{background:var(--paper);color:var(--ink);border-color:var(--line);min-height:42px}.round{width:42px;padding:0;font-size:20px}#handle{cursor:grab;touch-action:none}#handle:active{cursor:grabbing}
+.turn-shadow{position:absolute;left:54%;width:30%;height:2.3%;top:76%;background:radial-gradient(ellipse,#746b506e,transparent 70%);filter:blur(8px)}
+#gl{position:fixed;top:0;left:0;z-index:6;pointer-events:none}.fallback{position:fixed;z-index:6;pointer-events:none;left:69%;top:51%;width:min(43vw,650px);translate:-50% -50%}
+.copy{left:5.5%;width:39%;top:53%;transform:translateY(-50%)}#s3 .copy{left:55%;top:48%}.copy h2{margin-top:14px;font-size:clamp(36px,4.4vw,76px);line-height:1.1;letter-spacing:-.06em;text-wrap:balance}.copy p{margin:19px 0 26px;font-size:clamp(16px,1.29vw,21px)}.ribbon,.wave{width:100%;position:absolute;pointer-events:none;z-index:4;overflow:visible}.ribbon{top:-1%;height:21%}.wave{bottom:-10%;height:25%}.ribbon text{font-weight:700;font-size:64px;fill:#394f3d}.credit{bottom:4%;left:5.5%}
+dialog{max-width:calc(100vw - 28px);width:760px;max-height:86svh;border:1px solid var(--line);border-radius:16px;background:#fbf8f0;color:var(--ink);padding:0 24px 24px;overscroll-behavior:contain}dialog::backdrop{background:#19261bc4}dialog header{position:sticky;top:0;background:#fbf8f0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;z-index:1}dialog header h2{font-size:clamp(20px,3vw,29px);line-height:1.2}.close{font-size:13px;white-space:nowrap;padding:7px 15px}dialog img{width:100%;display:block;border-radius:8px}figcaption{font-size:12px;color:#645643;padding:5px 0}dt{font-weight:700;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}dd{margin-top:5px}
+@media(max-width:819px),(max-aspect-ratio:4/5){
+ section{min-height:690px}.bar{top:58px;padding-bottom:12px}.links{gap:12px;font-size:12px}.lang{padding:3px 8px}
+ .hero-copy{top:clamp(115px,15svh,170px);left:5.5%;width:89%;transform:none}.hero-copy h1{font-size:clamp(55px,13.1vw,96px);line-height:.94;margin:9px 0 12px}.hero-copy h1 br{display:none}.hero-copy h1 span{margin-left:.14em}.hero-copy h2{font-size:clamp(19px,4.6vw,32px)}.hero-copy p{font-size:14px;max-width:39ch;margin:6px 0}.hero-copy .pill{margin-top:6px;font-size:13px;padding:6px 13px}.controls{left:50%;bottom:10%}.turn-shadow{left:28%;width:45%;top:72%}.fallback{width:72vw}
+ .copy,#s3 .copy{top:12%;left:5.5%;width:89%;transform:none}.copy h2{margin-top:6px;font-size:clamp(31px,7.6vw,52px)}.copy p{font-size:15px;margin:12px 0 16px}.copy .pill{font-size:14px}.ribbon{height:9%}.wave{height:10%;bottom:-4%}.credit{bottom:2%}
+}
+@media(prefers-reduced-motion:no-preference){.hero-copy,.bar,.controls,.copy.seen>*{animation:arrive .6s both}.copy.seen p{animation-delay:.1s}@keyframes arrive{from{opacity:0;filter:blur(5px)}}}
 </style></head><body class="retail">
 <nav class="project-switch" aria-label="切換企劃"><form action="index.html" method="get"><button type="submit" class="project-toggle" role="switch" aria-checked="true" aria-label="燒烤便攜套裝"><span class="project-left">AFTER HOUR</span><span class="project-track" aria-hidden="true"></span><span class="project-right" data-en="Portable BBQ Kit">燒烤便攜套裝</span></button></form></nav>
-<canvas id="gl" aria-hidden="true"></canvas><img class="fallback" alt="" src="assets/大埔振興烧烤丸串纸盒版.jpg">
-<main id="top"><section id="hero"><span id="bbq"></span>
-<nav class="bar"><a class="logo" href="#hero">Tai Po Chun Hing<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path fill="currentColor" d="M2 11 C60 3 120 2 198 6 C140 5 70 7 6 13 Z"/></svg></a><div class="links"><a class="pill white" href="#s2" data-en="Skewers">預穿丸串</a><a class="pill" href="#s3" data-en="Party box">燒烤全配箱</a></div><div class="chips"><a class="pill white" id="lang" href="?lang=en">EN</a></div></nav>
-<h1 class="layer" data-en="Grab &amp; grill.">一拎即烤</h1>
-<img class="bite b0" src="assets/bite-0.webp" alt=""><img class="bite b1" src="assets/bite-1.webp" alt=""><img class="bite b2" src="assets/bite-2.webp" alt=""><img class="bite b3" src="assets/bite-3.webp" alt="">
-<div class="orbit"></div><button class="round" id="handle" aria-label="拖動旋轉 / Drag to rotate">◂ ▸</button>
-<div class="tools layer"><div class="thumbs"><button data-photo="0" aria-label="預穿丸串 / Skewer tray"><img src="assets/bbq-kit.webp" alt=""></button><button data-photo="1" aria-label="燒烤全配箱 / Party box"><img src="assets/大埔振興烧烤丸串纸盒版.jpg" alt=""></button></div><small data-en="Tai Po · Outdoor barbecue">大埔振興 · 戶外燒烤</small></div>
-<div class="total layer"><div class="amount" aria-live="polite">360 g</div><div class="step"><button class="round" id="minus" aria-label="減少 / Fewer">−</button><output id="count">1</output><button class="round" id="plus" aria-label="增加 / More">+</button></div></div>
-<div class="select layer"><div class="rotors"><button class="round" id="prev" aria-label="向左轉 / Turn left">←</button><button class="round white" id="next" aria-label="向右轉 / Turn right">→</button></div><div class="chips"><button class="pill chip" aria-pressed="true" data-en="Single tray">單盒裝</button><button class="pill chip" aria-pressed="false" data-en="Party box">全配箱</button></div><a class="pill" id="explore" href="#s2" data-en="Explore ↓">探索配搭 ↓</a></div></section>
+<canvas id="gl" aria-hidden="true"></canvas><img class="fallback" src="assets/party-box-still.webp" alt="銀色 PARTY BOX 手提燒烤套裝 / Silver PARTY BOX portable BBQ kit">
+<main id="top">
+<section id="hero"><span id="bbq"></span>
+<nav class="bar"><a class="logo" href="#hero"><span class="four" aria-hidden="true"><i></i><i></i><i></i><i></i></span> CHUN HING<sup>®</sup></a><div class="links"><a class="navlink" href="#s2" data-en="Inside">盒內配置</a><a class="navlink" href="#s4" data-en="Delivery">交付構想</a><a class="lang" id="lang" href="?lang=en">EN</a></div></nav>
+<div class="hero-copy"><small class="series">SOCIAL SERIES / 001</small>
+<h1>PARTY<br><span>BOX<em>.</em></span></h1><h2  data-en="Where friends gather, Chun Hing is there.">有聚會，就有振興。</h2><p  data-en="A portable BBQ kit with skewers, a grill, tableware and seasonings for four to six friends.">一個手提箱，帶齊四至六人戶外燒烤的食材、爐具、餐具和調味。</p><a class="pill" href="#s2" data-en="Explore the three layers ↓">探索三層配置 ↓</a></div><div class="turn-shadow"></div>
+<div class="controls layer"><button class="round" id="prev" aria-label="向左轉 / Turn left">←</button><button type="button" id="handle" aria-label="拖動旋轉 / Drag to rotate" data-en="Drag to rotate">拖動旋轉</button><button class="round" id="next" aria-label="向右轉 / Turn right">→</button></div>
+</section>
 <section id="s2"><svg aria-hidden="true" class="ribbon" viewBox="0 0 1440 260" preserveAspectRatio="none"><defs><path id="rpath" d="M-600 66 Q-290 30 0 92 T650 155 T1300 94 T2000 110"/></defs><use href="#rpath" fill="none" stroke="#d9ccb2" stroke-width="138"/><text dy="25"><textPath href="#rpath" id="rtext"></textPath></text></svg>
-<div class="copy"><h2 data-en="Four flavours. One skewer.">一串四味，<br>開盒就烤。</h2><p data-en="Beef ball, cuttlefish ball, cheese sausage and golden fish ball, threaded on an 18 cm flat bamboo skewer. Each 360 g tray holds six skewers, with honey BBQ sauce and spicy cumin on the side.">手打牛丸、墨魚丸、脆皮芝士腸、黃金魚蛋，預先穿在 18 厘米寬柄扁竹籤上。每盒 360 克，共六串，另附蜜糖燒烤醬和香辣孜然粉各一包。</p><button class="pill photo" data-photo="0" data-en="See the tray ↗">看丸串特寫 ↗</button></div></section>
-<section id="s3"><div class="copy"><h2 data-en="One box for the whole crew.">一拎就走，<br>四至六人開爐。</h2><p data-en="For weekends at Tai Mei Tuk, pack 3–4 trays, four seasoning sachets, a folding or disposable wire grill, paper plates and cups, BBQ forks or tongs, and wet wipes in one box.">約朋友到大美督海旁燒烤，一箱帶齊 3–4 盒丸串、四包調味料、輕便摺疊或即棄烤網，還有紙碟、紙杯、燒烤叉或夾子和濕紙巾。</p><button class="pill photo" data-photo="1" data-en="Open the box ↗">看全配箱 ↗</button></div>
-<svg class="wave" aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M-80 150 C140 60 330 40 560 110 S980 250 1180 170 S1420 40 1540 80" stroke="#d9ccb2" stroke-width="130" fill="none"/></svg></section>
-<section id="s4"><div class="copy"><h2 data-en="Packed for the outdoors.">乾濕分隔，<br>帶著去郊遊。</h2><p data-en="A transparent vacuum skin pack secures the bamboo tips. A divided outer box keeps sealed food apart from grill and utensils. Proposed outlets include supermarket chillers for single trays and Tai Po, Tai Mei Tuk and camping shops or online reservations for party boxes.">透明貼體真空包裝固定籤尖，外箱分隔密封丸串、烤網及餐具。單盒裝建議於超市及便利店冷櫃發售；全配箱則建議於大埔振興門店、大美督沿線店舖及露營用品店取貨，亦可網上預約。</p><a href="#hero" class="pill" data-en="Return to the grill ↑">返回展示 ↑</a></div><small class="credit" data-en="Independent student proposal · Proposed products and outlets">學生獨立企劃 · 產品與渠道均為構想</small></section></main>
-<dialog id="photoDialog"><button class="pill" id="close" data-en="Close">關閉</button><h3></h3><img alt=""></dialog>
+
+<div class="copy"><small class="series" data-en="Inside the kit">盒內配置</small><h2  data-en="Lift the lid. Unpack in layers.">掀起箱蓋，逐層開箱。</h2><p  data-en="The cooler holds six sealed packs of four skewers. The middle layer carries six place settings, four seasonings and a clean-up kit. The charcoal grill and two serving trays sit separately below.">上層保冷袋裝着 6 袋預製串，每袋 4 串。中層收納六人餐具、四款調味和清潔包。底層獨立放置便攜炭爐及兩個盛盤。</p><button class="pill" type="button" data-open="layers" data-en="View the three layers ↗">查看三層拆解圖 ↗</button></div>
+</section>
+<section id="s3">
+<div class="copy"><small class="series" data-en="At the barbecue">戶外聚會</small><h2  data-en="Twenty-four skewers to share.">二十四串，一起分享。</h2><p  data-en="Built around Chun Hing beef and cuttlefish balls, the skewers target about 1.2 kg of food to share as snacks. At a designated outdoor barbecue site, take the grill out of the box and prepare each batch according to its food label.">由振興牛肉丸和墨魚丸開始，串料設計淨重約 1.2 公斤，適合四至六人當作分享小食。到達獲准燒烤的露天場地後，把炭爐整套取出，再按食品標籤分批準備。</p><button class="pill" type="button" data-open="gather" data-en="Plan the barbecue ↗">查看聚會流程 ↗</button></div><svg class="wave" aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M-80 150 C140 60 330 40 560 110 S980 250 1180 170 S1420 40 1540 80" stroke="#d9ccb2" stroke-width="130" fill="none"/></svg>
+</section>
+<section id="s4">
+<div class="copy"><small class="series" data-en="Ordering &amp; delivery concept">購買與交付構想</small><h2  data-en="Packed together at pickup.">出發前，才合箱。</h2><p  data-en="The dry kit is assembled ahead of time. Sealed food packs stay chilled or frozen as labelled. After a batch and temperature check, the food and cold packs go in the cooler and the full kit is sealed for handover.">乾貨箱預先備妥，獨立密封的食品按標籤冷藏或冷凍。接單後核對批次和溫度，才把食材連保冷劑裝入保冷袋，與乾貨箱一起封簽交付。</p><button class="pill" type="button" data-open="delivery" data-en="Explore ordering &amp; fulfilment ↗">查看交付及選購構想 ↗</button></div><a class="credit" href="#hero" data-en="Back to the box ↑">返回展示 ↑</a>
+</section></main>
+<dialog id="layers" aria-labelledby="layers-title" data-lenis-prevent>
+<header><h2 id="layers-title" data-en="Inside the three-layer kit">三層開箱</h2><button type="button" class="close" data-en="Close">關閉</button></header>
+<figure><img src="assets/party-box-layers.webp" loading="lazy" alt="PARTY BOX 及分層展示的保冷袋、餐具、炭爐和盛盤"><figcaption  data-en="Three-layer packaging concept">三層開箱設計示意</figcaption></figure>
+<dl>
+<dt  data-en="Top · Chilled ingredients">上層｜保冷食材</dt><dd  data-en="A removable cooler and two cold packs. The proposed mix has two packs each of beef balls, cuttlefish balls and partner chicken skewers, 24 skewers in total. The chicken supplier and cooking status are pending confirmation.">獨立可提式保冷袋及兩片保冷劑。混合款構想為牛肉丸、墨魚丸、合作雞肉串各兩袋，共 24 串。雞肉供應商及熟製狀態仍待確認。</dd>
+<dt  data-en="Middle · Serving and clean-up">中層｜上桌與清潔</dt><dd  data-en="Six sets of cups, bowls, chopsticks and forks. Honey BBQ, black pepper, spicy BBQ and cumin seasonings. Two tongs, a basting brush, a probe thermometer, wet wipes, gloves, tissues and rubbish bags.">六套杯、碗、筷叉，配蜜糖 BBQ、黑椒、香辣 BBQ 及孜然粉。另備兩把夾、燒烤掃、探針溫度計、濕巾、手套、紙巾和垃圾袋。</dd>
+<dt  data-en="Bottom · Removable grill">底層｜取出爐具</dt><dd  data-en="One portable charcoal grill, stored separately from food, and two serving trays. The grill model is subject to sample review.">便攜炭爐與食品分隔，另附兩個獨立盛盤。爐具型號待取樣確認。</dd>
+</dl>
+</dialog>
+<dialog id="gather" aria-labelledby="gather-title" data-lenis-prevent>
+<header><h2 id="gather-title" data-en="From unboxing to clean-up">由開箱到散場</h2><button type="button" class="close" data-en="Close">關閉</button></header>
+<dl>
+<dt  data-en="Before you go">出發前</dt><dd  data-en="Choose an approved open-air barbecue site, such as a designated coastal or picnic barbecue area. The kit’s charcoal grill is for approved outdoor locations only.">選擇獲准燒烤的露天場地，例如設有指定燒烤區的海邊或郊遊地點。套裝炭爐只供獲准露天場地使用。</dd>
+<dt  data-en="Unpack and share">開箱與分享</dt><dd  data-en="Open the top lid and remove the cooler, tableware and entire grill. Cook or reheat in batches according to the grill instructions and each food label. Keep unopened packs sealed and cold.">打開頂蓋，取出保冷袋、餐具及整套爐具。依照爐具說明及食品標籤分批烹調或翻熱，其餘未開袋的食材保持密封保冷。</dd>
+<dt  data-en="Before leaving">離場前</dt><dd  data-en="Fully extinguish the charcoal and allow the equipment to cool before cleaning up under site rules. For a gathering at home, prepare the food with an approved indoor electric grill.">讓炭火完全熄滅、爐具冷卻，再按場地規定清理。若在家中聚會，食材可用適合室內的合規電烤設備處理。</dd>
+</dl>
+</dialog>
+<dialog id="delivery" aria-labelledby="delivery-title" data-lenis-prevent>
+<header><h2 id="delivery-title" data-en="Ordering and fulfilment concept">選購與交付構想</h2><button type="button" class="close" data-en="Close">關閉</button></header>
+<dl>
+<dt  data-en="How to order">顧客如何選購</dt><dd  data-en="The proposed route is to order on the website and choose cold-chain delivery or store pickup. In store, customers could view a display kit while staff add the sealed food modules. App, AI assistant and cold-chain delivery are proposed channels.">構想以官網下單，再選冷鏈配送或門店自取。到店選購時，可先看展示箱，再由店員配齊密封食品。App、AI 助手及冷鏈配送均屬建議渠道。</dd>
+<dt  data-en="Keeping food cold">食品如何保冷</dt><dd  data-en="Food is prepared, skewered and sealed at a compliant facility. Stores assemble kits to order. The chilled target is 0–4°C and frozen goods are generally held at −18°C or below, subject to each product label and validation.">由合規食品廠加工、串簽及密封，門店按訂單合箱。冷藏目標為 0–4°C，凍貨通常為 −18°C 或以下，須依個別食品標籤及驗證結果執行。</dd>
+<dt  data-en="Launch and future flavours">首發與後續口味</dt><dd  data-en="Beef and cuttlefish balls are the proposed starting point. A three-flavour mix depends on the chicken partnership. Future options could include refill packs, beef skewers, sausages, peppers and seasonal flavours.">優先以振興牛肉丸、墨魚丸驗證需求；合作雞肉串落實後可組成三款混合裝。日後可另購獨立食品模組，或加入牛肉串、香腸、彩椒及季節口味。</dd>
+</dl>
+</dialog>
 <script src="assets/lenis.min.js"></script>
 <script>
 const en=new URLSearchParams(location.search).get('lang')==='en';
@@ -49,17 +93,19 @@ if(en){
   document.querySelector(".project-switch").setAttribute("aria-label","Switch project");
   document.querySelector(".project-toggle").setAttribute("aria-label","Portable BBQ Kit");
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
-  document.title='Grab & Grill · Tai Po Chun Hing';
+  document.querySelector('#layers figure img').alt='Party Box with its cooler, serving utensils, portable grill and trays arranged in three layers';
+  document.title='PARTY BOX · Tai Po Chun Hing';
   lang.textContent='繁中';lang.href='?lang=zh';
 }
 try{localStorage.setItem('after-hours.1.language',JSON.stringify(en?'en':'zh'))}catch{}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const panels=[...document.querySelectorAll('main section')];
+document.querySelector('.project-switch form').insertAdjacentHTML('beforeend','<input type="hidden" name="lang" value="'+(en?'en':'zh')+'">');
 const compact=matchMedia('(max-width:819px),(max-aspect-ratio:4/5)');
-const desk=[[.5,.44,.49,7,16],[.73,.56,.60,12,10],[.27,.49,.53,-5,-4],[.72,.56,.59,20,-14]];
-const phone=[[.60,.35,.39,7,16],[.52,.72,.52,12,10],[.49,.73,.49,-5,-4],[.53,.72,.50,20,-14]];
+const desk=[[.69,.51,.68,1,1],[.72,.57,.63,3,4],[.26,.49,.62,-3,1],[.72,.56,.62,2,4]];
+const phone=[[.52,.59,.52,1,1],[.5,.73,.46,2,4],[.5,.73,.46,-2,1],[.5,.73,.46,2,1]];
 const clamp=x=>Math.min(1,Math.max(0,x));
-let tops=[],scroller=null,renderProduct=null,nudge=0,velocity=0,drag=false,pose=null,angle=-.2;
+let tops=[],scroller=null,renderProduct=null,nudge=0,velocity=0,drag=false,pose=null,angle=.30;
 const fallback=document.querySelector('.fallback');
 function measure(){tops=panels.map(s=>s.offsetTop)}
 function motionSettings(){
@@ -71,36 +117,25 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{
   e.preventDefault();history.replaceState(null,'',a.hash);
   if(scroller)scroller.scrollTo(target,{duration:1.6});else target.scrollIntoView();
 });
-let qty=1,variant=0;
-const chips=[...document.querySelectorAll('.chip')];
-function update(){
-  count.textContent=qty;minus.disabled=qty===1;plus.disabled=qty===9;
-  document.querySelector('.amount').textContent=variant?(qty*4+'–'+qty*6+(en?' people':' 人')):(360*qty+' g');
-  chips.forEach((c,i)=>c.setAttribute('aria-pressed',i===variant));
-  explore.href=variant?'#s3':'#s2';
-}
-minus.onclick=()=>{qty=Math.max(1,qty-1);update()};plus.onclick=()=>{qty=Math.min(9,qty+1);update()};
-chips.forEach((c,i)=>c.onclick=()=>{variant=i;qty=1;update()});update();
-const photos=['assets/bbq-kit.webp','assets/大埔振興烧烤丸串纸盒版.jpg'];
-document.querySelectorAll('[data-photo]').forEach(btn=>btn.onclick=()=>{
-  const i=+btn.dataset.photo,title=chips[i].textContent;
-  photoDialog.querySelector('h3').textContent=title;
-  Object.assign(photoDialog.querySelector('img'),{src:photos[i],alt:title});
-  photoDialog.showModal();scroller?.stop();
+let activeDialog=null;
+document.querySelectorAll('[data-open]').forEach(button=>{
+ button.onclick=()=>{activeDialog=document.getElementById(button.dataset.open);activeDialog.showModal();scroller?.stop()};
 });
-document.getElementById('close').onclick=()=>photoDialog.close();
-photoDialog.onclose=()=>scroller?.start();
+document.querySelectorAll('dialog').forEach(dialog=>{
+ dialog.querySelector('.close').onclick=()=>dialog.close();
+ dialog.onclose=()=>{activeDialog=null;scroller?.start()};
+});
 prev.onclick=()=>nudge-=Math.PI/2;next.onclick=()=>nudge+=Math.PI/2;
 let lastX=0;
 handle.onpointerdown=e=>{drag=true;lastX=e.clientX;handle.setPointerCapture(e.pointerId)};
 handle.onpointermove=e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;angle+=dx*.012;velocity=dx*.72};
 handle.onlostpointercapture=()=>drag=false;
 handle.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Enter',' '].includes(e.key)){e.preventDefault();nudge+=(e.key==='ArrowLeft'?-1:1)*Math.PI/2}};
-const phrase='大埔振興  ·  GRAB & GRILL  ·  ';
+const phrase=en?'CHUN HING   ·   PARTY BOX   /   ':'有聚會，就有振興   ·   PARTY BOX   /   ';
 rtext.textContent=phrase.repeat(8);
 let phase=0,phraseWidth=600,ribbonVisible=false;
 new IntersectionObserver(([entry])=>{ribbonVisible=entry.isIntersecting}).observe(document.querySelector('.ribbon'));
-const turnSpeed=2*Math.PI/8;
+const turnSpeed=2*Math.PI/12;
 document.fonts.ready.then(()=>{phraseWidth=rtext.getComputedTextLength()/8||600;measure()});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}}),{threshold:.45});
 document.querySelectorAll('.copy').forEach(el=>observer.observe(el));
@@ -115,9 +150,9 @@ function animate(time){
   if(i===3)target[1]-=(y-tops[3])/innerHeight;
   if(!pose||reduced.matches)pose=target;else pose=pose.map((v,j)=>v+(target[j]-v)*(1-Math.exp(-dt*7.5)));
   const delta=nudge*(reduced.matches?1:1-Math.exp(-dt*6));angle+=delta;nudge-=delta;
-  if(!drag){velocity+=((reduced.matches?0:turnSpeed)-velocity)*(1-Math.exp(-dt*2.2));if(!reduced.matches)angle+=velocity*dt}
-  if(ribbonVisible&&!reduced.matches&&!photoDialog.open){phase=(phase+70*dt)%phraseWidth;rtext.setAttribute('startOffset',-phase)}
-  if(renderProduct&&!photoDialog.open){
+  if(!drag&&started&&time-started>1900){velocity+=((reduced.matches?0:turnSpeed)-velocity)*(1-Math.exp(-dt*2.2));if(!reduced.matches)angle+=velocity*dt}
+  if(ribbonVisible&&!reduced.matches&&!activeDialog){phase=(phase+70*dt)%phraseWidth;rtext.setAttribute('startOffset',-phase)}
+  if(renderProduct&&!activeDialog){
     if(!started)started=time;
     const rise=reduced.matches||scrollY>10?0:(1-clamp((time-started)/750))**3*.95;
     renderProduct(pose,angle,rise);
@@ -144,12 +179,12 @@ function texture(width,height,paint) {
 const renderer=new T.WebGLRenderer({canvas:document.getElementById('gl'),alpha:true,antialias:true,powerPreference:'high-performance'});
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
 const scene=new T.Scene(),place=new T.Group(),spin=new T.Group();
-const {scene:kit}=await new GLTFLoader().loadAsync('assets/bbq-photo-tray.glb');
+const {scene:kit}=await new GLTFLoader().loadAsync('assets/party-box.glb');
 kit.traverse(part=>{
  const map=part.material?.map;
  if(map)map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 });
-kit.position.y=-.06;spin.add(kit);place.add(spin);scene.add(place);
+spin.add(kit);place.add(spin);scene.add(place);
 const env=texture(512,256,c=>{c.fillStyle='#56585d';c.fillRect(0,0,512,256);c.fillStyle='#fff4dd';c.fillRect(46,28,148,66);c.fillStyle='#e6edff';c.fillRect(330,45,40,90)});
 env.mapping=T.EquirectangularReflectionMapping;scene.environment=env;
 scene.add(new T.HemisphereLight(0xfff4df,0xb5bdd3,.92));
@@ -161,9 +196,9 @@ const surface=renderer.domElement;
 let viewportW,viewportH,drawW,drawH,prevLeft,prevTop,lastView='';
 function resize(){
  viewportW=innerWidth;viewportH=innerHeight;
- // Bound the canvas to the largest tray pose, including its rotated diagonal
+ // Bound the canvas to the largest box pose, including its rotated diagonal
  // and perspective margin. Keep the original full-viewport projection.
- const maxWidth=compact.matches?Math.min(.52*viewportH,.72*viewportW):Math.min(.60*viewportH,.55*viewportW);
+ const maxWidth=compact.matches?Math.min(.52*viewportH,.72*viewportW):Math.min(.68*viewportH,.55*viewportW);
  const side=Math.ceil(maxWidth*1.78);
  drawW=Math.min(side,viewportW);drawH=Math.min(side,viewportH);
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -189,15 +224,16 @@ renderProduct=([x,y,h,roll,pitch],rotation,rise)=>{
  }
  place.position.set((x-.5)*viewHeight*camera.aspect,(.5-y-rise)*viewHeight,0);
  const width=Math.min(h*viewHeight,viewHeight*camera.aspect*(compact.matches?.72:.55));
- place.scale.setScalar(width/6.15);
- place.rotation.set((38+pitch)*Math.PI/180,0,roll*Math.PI/180);
+ place.scale.setScalar(width/5.2);
+ place.rotation.set((10+pitch)*Math.PI/180,0,roll*Math.PI/180);
  spin.rotation.y=rotation;
  renderer.render(scene,camera);
 };
 fallback.hidden=true;
+document.body.classList.add('has-model');
 if(!reduced.matches&&scrollY<10)document.querySelector('#hero').animate(
   [{opacity:.35,filter:'blur(16px)'},{opacity:1,filter:'blur(0)'}],
   {duration:480,easing:'ease-out'}
 );
-renderer.domElement.addEventListener('webglcontextlost',()=>{renderProduct=null;fallback.hidden=false});
-</script></body></html>
+renderer.domElement.addEventListener('webglcontextlost',()=>{renderProduct=null;fallback.hidden=false;document.body.classList.remove("has-model")});
+</script><script src="project-transition.js"></script></body></html>
