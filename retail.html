@@ -25,7 +25,7 @@ dialog{width:min(800px,94vw);max-height:90svh;border:0;background:var(--cream);c
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(root){animation-duration:850ms}.bar,.tools,.select,h1,.orbit{animation:arrive .55s .3s both}.total{animation:arrive .55s .85s both}.bite{animation:pop .55s .7s both}.copy.seen>*{animation:arrive .8s both}.copy.seen p{animation-delay:.12s}.copy.seen a{animation-delay:.24s}@keyframes arrive{from{opacity:0;filter:blur(8px)}}@keyframes pop{from{opacity:0;scale:.6}}}
 html{scroll-padding-top:0}.retail .project-switch{position:fixed;inset:0 0 auto;z-index:10}
 </style></head><body class="retail">
-<nav class="project-switch" aria-label="切換企劃"><form action="index.html" method="get"><button type="submit" class="project-toggle" role="switch" aria-checked="true" aria-label="肉丸產品改善"><span class="project-left" data-en="After Hours">醒酒牛丸</span><span class="project-track" aria-hidden="true"></span><span class="project-right" data-en="Retail Collection">肉丸產品改善</span></button></form></nav>
+<nav class="project-switch" aria-label="切換企劃"><form action="index.html" method="get"><button type="submit" class="project-toggle" role="switch" aria-checked="true" aria-label="燒烤便攜套裝"><span class="project-left">AFTER HOUR</span><span class="project-track" aria-hidden="true"></span><span class="project-right" data-en="Portable BBQ Kit">燒烤便攜套裝</span></button></form></nav>
 <canvas id="gl" aria-hidden="true"></canvas><img class="fallback" alt="" src="assets/大埔振興烧烤丸串纸盒版.jpg">
 <main id="top"><section id="hero"><span id="bbq"></span>
 <nav class="bar"><a class="logo" href="#hero">Tai Po Chun Hing<svg viewBox="0 0 200 14" preserveAspectRatio="none"><path fill="currentColor" d="M2 11 C60 3 120 2 198 6 C140 5 70 7 6 13 Z"/></svg></a><div class="links"><a class="pill white" href="#s2" data-en="Skewers">預穿丸串</a><a class="pill" href="#s3" data-en="Party box">燒烤全配箱</a></div><div class="chips"><a class="pill white" id="lang" href="?lang=en">EN</a></div></nav>
@@ -47,7 +47,7 @@ const en=new URLSearchParams(location.search).get('lang')==='en';
 document.documentElement.lang=en?'en':'zh-HK';
 if(en){
   document.querySelector(".project-switch").setAttribute("aria-label","Switch project");
-  document.querySelector(".project-toggle").setAttribute("aria-label","Retail Collection");
+  document.querySelector(".project-toggle").setAttribute("aria-label","Portable BBQ Kit");
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
   document.title='Grab & Grill · Tai Po Chun Hing';
   lang.textContent='繁中';lang.href='?lang=zh';
